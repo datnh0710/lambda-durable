@@ -1,0 +1,21 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+
+Resources:
+  HelloDurableFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: lambda-durable
+      Handler: handler.handler
+      Runtime: nodejs22.x
+      Timeout: 900
+      MemorySize: 256
+      DurableExecution:
+        Enabled: true
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action:
+                - lambda:CheckpointDurableExecution
+                - lambda:GetDurableExecutionState
+              Resource: !Sub 'arn:aws:lambda:${AWS::Region}:${AWS::AccountId}:function:hello-durable'
